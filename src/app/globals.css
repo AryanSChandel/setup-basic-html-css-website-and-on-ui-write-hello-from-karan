@@ -1,1 +1,83 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Permanent+Marker&display=swap');
+/* 90s Black-and-White TV Effect */
+.tv90s {
+  filter: grayscale(1) contrast(2) brightness(1.2) !important;
+  position: relative;
+}
+.tv90s::after {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  left: 0; top: 0; width: 100vw; height: 100vh;
+  z-index: 999999;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.12) 0px,
+    rgba(0,0,0,0.12) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  animation: tvFlicker 0.15s infinite;
+}
+@keyframes tvFlicker {
+  0% { opacity: 0.7; }
+  50% { opacity: 0.9; }
+  100% { opacity: 0.7; }
+}
+
+* { cursor: crosshair !important; }
+
+body {
+  background: repeating-linear-gradient(45deg, #ff00ff, #ff00ff 10px, #00ffff 10px, #00ffff 20px) !important;
+  font-family: 'Comic Sans MS', 'Papyrus', fantasy !important;
+  overflow-x: scroll !important;
+  min-width: 2000px;
+  animation: bgblink 0.08s steps(1, end) infinite !important;
+}
+
+@keyframes bgblink {
+  0% { background: #ff00ff; }
+  10% { background: #00ffff; }
+  20% { background: #ffff00; }
+  30% { background: #ff0000; }
+  40% { background: #00ff00; }
+  50% { background: #0000ff; }
+  60% { background: #ff0ff0; }
+  70% { background: #ff8000; }
+  80% { background: #00ff80; }
+  90% { background: #ff0080; }
+  100% { background: #ff00ff; }
+}
+
+@keyframes blink   { 0%,100%{visibility:visible} 50%{visibility:hidden} }
+@keyframes spin    { to{transform:rotate(360deg)} }
+@keyframes rainbow { 0%{color:red} 33%{color:lime} 66%{color:blue} 100%{color:red} }
+@keyframes shake   { 25%{transform:translateX(-10px)} 75%{transform:translateX(10px)} }
+@keyframes zoom    { 50%{transform:scale(1.5)} }
+
+.blink      { animation: blink 0.5s infinite !important; }
+.spin       { animation: spin 1s linear infinite !important; }
+.rainbow    { animation: rainbow 0.3s infinite !important; }
+.shake      { animation: shake 0.2s infinite !important; }
+.zoom-pulse { animation: zoom 0.8s infinite !important; }
+
+h1 { font-family: 'Creepster', cursive !important; font-size: 96px !important; color: red !important;
+	text-shadow: 3px 3px 0 lime, -3px -3px 0 blue, 6px 6px 0 yellow !important; transform: rotate(-5deg) !important; }
+h2 { font-family: 'Papyrus', fantasy !important; color: yellow !important; background: navy !important;
+	font-size: 48px !important; letter-spacing: -5px !important; }
+p  { font-size: 9px !important; color: #ccc !important; line-height: 0.8 !important; word-spacing: -5px !important; }
+
+a         { color: #0000ff !important; background: #0000ee !important; }
+a:visited { font-size: 4px !important; }
+a:hover   { font-size: 72px !important; transform: rotate(180deg) !important; }
+
+button { background: red !important; color: red !important;
+	    border: 5px dashed lime !important; cursor: not-allowed !important; font-family: 'Wingdings' !important; }
+
+img { filter: hue-rotate(90deg) contrast(200%) !important; }
+
+::-webkit-scrollbar       { width: 30px; }
+::-webkit-scrollbar-track { background: #ff00ff; }
+::-webkit-scrollbar-thumb { background: lime; border: 5px dotted red; }
+
+::selection { background: black !important; color: black !important; }

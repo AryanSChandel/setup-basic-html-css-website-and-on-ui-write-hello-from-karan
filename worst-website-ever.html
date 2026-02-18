@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>THE WORST WEBSITE EVER</title>
+  <meta charset="UTF-8">
+  <style>
+    /* Backgrounds */
+    body {
+      background: url('https://www.animatedimages.org/data/media/710/animated-flames-image-0012.gif'),
+                  url('https://www.animatedimages.org/data/media/148/animated-sparkle-image-0012.gif'),
+                  url('https://www.animatedimages.org/data/media/109/animated-construction-image-0001.gif');
+      background-repeat: repeat, repeat-x, repeat-y;
+      background-color: #ff00ff;
+      margin: 0;
+      padding: 0;
+      overflow-x: scroll;
+      font-family: 'Comic Sans MS', Papyrus, 'Courier New', Impact, Arial, cursive, sans-serif;
+    }
+    /* Font crimes */
+    .font1 { font-family: 'Comic Sans MS', cursive; font-size: 72px; color: #00ff00; }
+    .font2 { font-family: Papyrus, fantasy; font-size: 8px; color: #ffff00; background: #ffffff; }
+    .font3 { font-family: 'Courier New', monospace; font-size: 36px; color: #ff0000; background: #0000ff; }
+    .font4 { font-family: Impact, fantasy; font-size: 24px; color: #ff00ff; background: #00ffff; }
+    .font5 { font-family: Arial, sans-serif; font-size: 12px; color: #000000; background: #ffcc00; }
+    .blink { animation: blink 0.5s steps(1) infinite alternate; }
+    @keyframes blink { from { opacity: 1; } to { opacity: 0; } }
+    /* Marquee madness */
+    marquee { font-size: 32px; font-family: 'Comic Sans MS', Papyrus, Impact, cursive; }
+    /* Layout disasters */
+    .table1 { border: 10px dashed #ff0000; background: #00ff00; }
+    .table2 { border: 5px solid #0000ff; background: #ffff00; }
+    .table3 { border: 3px dotted #ff00ff; background: #00ffff; }
+    .overlap { position: absolute; top: 200px; left: 300px; z-index: 99; }
+    .centered { text-align: center; }
+    .left { text-align: left; }
+    .mystery-nav a { color: #ff00ff; background: #00ff00; border: 3px groove #0000ff; padding: 10px; margin: 5px; text-decoration: none; font-size: 24px; }
+    .mystery-nav a:hover { color: #ffff00; background: #ff0000; }
+    .button-link { display: inline-block; background: #0000ff; color: #ffff00; border: 2px outset #ff00ff; padding: 8px 20px; font-size: 20px; cursor: pointer; }
+    .fake-button { color: #00ff00; background: none; border: none; font-size: 28px; text-decoration: underline; cursor: pointer; }
+    .counter { font-size: 18px; color: #ff0000; background: #ffff00; border: 2px solid #000; display: inline-block; padding: 2px 8px; }
+    .cursor-trail { pointer-events: none; position: fixed; z-index: 9999; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle, #ff0 0%, #f0f 100%); opacity: 0.7; }
+    .hidden-audio { position: absolute; left: -9999px; top: -9999px; }
+    .splash { position: fixed; z-index: 10000; background: #ff00ff; color: #00ff00; width: 100vw; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 64px; font-family: 'Comic Sans MS', cursive; }
+    .splash-hide { display: none !important; }
+    .netscape { font-size: 14px; color: #0000ff; background: #ffff00; border: 2px solid #00ff00; padding: 2px 8px; }
+    .rotating-text { display: inline-block; font-size: 40px; color: #ff0000; animation: rotate 2s linear infinite; font-family: Impact, fantasy; }
+    @keyframes rotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .snowflake { color: #fff; font-size: 24px; position: fixed; top: 0; pointer-events: none; z-index: 9999; }
+    /* Horizontal scroll */
+    .wide { width: 3000px; }
+    /* Guestbook */
+    .guestbook { background: #ffcc00; color: #ff00ff; border: 3px dashed #00ff00; padding: 10px; }
+    .guestbook input, .guestbook textarea { background: #00ff00; color: #ff00ff; border: 2px solid #ff0000; }
+    /* Webring */
+    .webring { background: #00ffff; color: #ff00ff; border: 2px solid #0000ff; padding: 4px 12px; margin: 2px; display: inline-block; }
+    /* ASCII art */
+    .ascii { font-family: 'Courier New', monospace; color: #00ff00; background: #000; font-size: 16px; }
+    /* Frame simulation */
+    .fake-frame { border: 8px ridge #ff00ff; margin: 10px; padding: 10px; background: #ffff00; }
+  </style>
+  <script>
+    // Cursor trail
+    document.addEventListener('DOMContentLoaded', function() {
+      let trail = [];
+      document.body.addEventListener('mousemove', function(e) {
+        let dot = document.createElement('div');
+        dot.className = 'cursor-trail';
+        dot.style.left = (e.pageX - 10) + 'px';
+        dot.style.top = (e.pageY - 10) + 'px';
+        document.body.appendChild(dot);
+        trail.push(dot);
+        if (trail.length > 20) {
+          let old = trail.shift();
+          if (old) old.remove();
+        }
+      });
+    });
+    // Snow/sparkle effect
+    document.addEventListener('DOMContentLoaded', function() {
+      for (let i = 0; i < 30; i++) {
+        let snow = document.createElement('div');
+        snow.className = 'snowflake';
+        snow.innerHTML = ['❄','✨','*','✧','★'][Math.floor(Math.random()*5)];
+        snow.style.left = Math.random()*100 + 'vw';
+        snow.style.top = Math.random()*-100 + 'px';
+        snow.style.fontSize = (16 + Math.random()*32) + 'px';
+        document.body.appendChild(snow);
+        animateSnow(snow);
+      }
+      function animateSnow(snow) {
+        let top = parseFloat(snow.style.top);
+        let speed = 1 + Math.random()*2;
+        function fall() {
+          top += speed;
+          snow.style.top = top + 'px';
+          if (top < window.innerHeight) {
+            requestAnimationFrame(fall);
+          } else {
+            snow.style.top = Math.random()*-100 + 'px';
+            snow.style.left = Math.random()*100 + 'vw';
+            animateSnow(snow);
+          }
+        }
+        fall();
+      }
+    });
+    // Splash screen
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        document.getElementById('splash').classList.add('splash-hide');
+      }, 3500);
+    });
+    // Popups
+    function spawnPopup() {
+      let w = window.open('', '', 'width=300,height=200');
+      if (w) {
+        w.document.write('<h1 style="color:#ff00ff;background:#00ff00;font-family:Comic Sans MS;">POPUP!!!</h1><p style="font-size:32px;">MORE POPUPS!!!</p>');
+        setTimeout(() => { if (w) w.close(); }, 4000);
+      }
+    }
+    // Mystery meat navigation
+    function brokenLink(e) {
+      e.preventDefault();
+      spawnPopup();
+    }
+    // Guestbook
+    function submitGuestbook(e) {
+      e.preventDefault();
+      alert('Sorry, guestbook is broken!');
+      spawnPopup();
+    }
+  </script>
+</head>
+<body>
+  <div id="splash" class="splash">
+    <div>WELCOME TO MY WEBSITE</div>
+    <div style="font-size:32px;">(wait for it...)</div>
+  </div>
+  <audio class="hidden-audio" src="https://www.vgmusic.com/music/console/nintendo/nes/tetris.mid" autoplay loop></audio>
+  <div class="wide">
+    <marquee direction="left" scrollamount="20" class="blink">🔥🔥🔥 WELCOME TO THE INTERNET 🔥🔥🔥</marquee>
+    <marquee direction="right" scrollamount="15" class="font2">SPARKLES EVERYWHERE!!! ✨✨✨</marquee>
+    <marquee direction="up" scrollamount="10" class="font3">UNDER CONSTRUCTION 🚧🚧🚧</marquee>
+    <marquee direction="down" scrollamount="12" class="font4">DANCING BABIES BELOW 👶👶👶</marquee>
+    <div class="centered">
+      <img src="https://media.giphy.com/media/3o6Zt481isNVuQI1l6/giphy.gif" alt="Dancing Baby" style="width:120px;">
+      <img src="https://www.animatedimages.org/data/media/109/animated-construction-image-0001.gif" alt="Under Construction" style="width:120px;">
+      <img src="https://www.animatedimages.org/data/media/710/animated-flames-image-0012.gif" alt="Flames" style="width:120px;">
+      <img src="https://www.animatedimages.org/data/media/148/animated-sparkle-image-0012.gif" alt="Sparkle" style="width:120px;">
+      <img src="https://www.animatedimages.org/data/media/109/animated-construction-image-0002.gif" alt="Under Construction" style="width:120px;">
+      <img src="https://www.animatedimages.org/data/media/710/animated-flames-image-0011.gif" alt="Flames" style="width:120px;">
+      <img src="https://www.animatedimages.org/data/media/148/animated-sparkle-image-0011.gif" alt="Sparkle" style="width:120px;">
+      <img src="https://www.animatedimages.org/data/media/109/animated-construction-image-0003.gif" alt="Under Construction" style="width:120px;">
+    </div>
+    <div class="centered">
+      <span class="rotating-text">3D ROTATING TEXT!!!</span>
+    </div>
+    <div class="centered">
+      <span class="counter">HIT COUNTER: 999999</span>
+      <span class="counter">HITS: 000000</span>
+    </div>
+    <div class="centered netscape">This site best viewed at 800x600 in Netscape Navigator 4.0</div>
+    <div class="centered">
+      <img src="https://www.webpagepublicity.com/free-clipart/Computer/Best-Viewed-With-Netscape.gif" alt="Netscape Badge">
+      <img src="https://www.webpagepublicity.com/free-clipart/Computer/Best-Viewed-With-IE.gif" alt="IE Badge">
+    </div>
+    <div class="centered webring">[ Webring ]</div>
+    <div class="centered webring">[ Next Site ]</div>
+    <div class="centered webring">[ Previous Site ]</div>
+    <div class="centered">
+      <span class="font1 blink">ALL CAPS SENTENCE!!!</span>
+      <span class="font2">tiny yellow text on white</span>
+      <span class="font3">RED ON BLUE IS THE BEST</span>
+      <span class="font4">Random font size and color</span>
+      <span class="font5">Normal text? Not here!</span>
+    </div>
+    <div class="centered">
+      <pre class="ascii">
+  (\_/)
+ ( •_•)
+ / >🍪   ASCII ART!!!
+      </pre>
+    </div>
+    <div class="centered">
+      <a href="#" class="button-link" onclick="brokenLink(event)">CLICK HERE</a>
+      <a href="#" class="button-link" onclick="brokenLink(event)">???</a>
+      <a href="#" class="button-link" onclick="brokenLink(event)">ENTER</a>
+      <button class="fake-button" onclick="brokenLink(event)">Not a button</button>
+      <span class="button-link" onclick="brokenLink(event)">Looks like a button</span>
+    </div>
+    <div class="centered">
+      <img src="https://www.animatedimages.org/data/media/109/animated-construction-image-0001.gif" usemap="#mysterymap" alt="Mystery Map" style="width:200px;">
+      <map name="mysterymap">
+        <area shape="rect" coords="0,0,50,50" href="#" onclick="brokenLink(event)" alt="Invisible1">
+        <area shape="rect" coords="100,100,200,200" href="#" onclick="brokenLink(event)" alt="Invisible2">
+      </map>
+    </div>
+    <div class="centered">
+      <form class="guestbook" onsubmit="submitGuestbook(event)">
+        <div>SIGN MY GUESTBOOK!!!</div>
+        <input type="text" placeholder="Name"><br>
+        <textarea placeholder="Your message"></textarea><br>
+        <input type="submit" value="Sign Guestbook">
+      </form>
+      <div><a href="mailto:fake@email.com" class="font1">EMAIL ME!</a></div>
+    </div>
+    <div class="centered">
+      <table class="table1" width="90%">
+        <tr>
+          <td>
+            <table class="table2" width="100%">
+              <tr>
+                <td>
+                  <table class="table3" width="100%">
+                    <tr><td class="font1">NESTED TABLES!!!</td></tr>
+                    <tr><td class="font2">So many borders</td></tr>
+                    <tr><td class="font3">Why is this here?</td></tr>
+                  </table>
+                </td>
+                <td class="font4">LEFT OR CENTERED?</td>
+              </tr>
+            </table>
+          </td>
+          <td class="font5">NO SPACING AT ALLNO SPACING AT ALLNO SPACING AT ALLNO SPACING AT ALLNO SPACING AT ALLNO SPACING AT ALLNO SPACING AT ALLNO SPACING AT ALLNO SPACING AT ALLNO SPACING AT ALLNO SPACING AT ALLNO SPACING AT ALLNO SPACING AT ALLNO SPACING AT ALLNO SPACING AT ALLNO SPACING AT ALLNO SPACING AT ALLNO SPACING AT ALLNO SPACING AT ALLNO SPACING AT ALL</td>
+        </tr>
+      </table>
+    </div>
+    <div class="overlap font3 blink">OVERLAPPING BLINKING TEXT!!!</div>
+    <div class="fake-frame">
+      <iframe src="https://www.animatedimages.org/data/media/109/animated-construction-image-0001.gif" width="200" height="100"></iframe>
+      <iframe src="https://www.animatedimages.org/data/media/710/animated-flames-image-0012.gif" width="200" height="100"></iframe>
+    </div>
+  </div>
+</body>
+</html>
